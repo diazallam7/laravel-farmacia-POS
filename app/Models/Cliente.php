@@ -18,6 +18,12 @@ class Cliente extends Model
     }
 
    protected $fillable = ['persona_id'];
+
+   protected $dispatchesEvents = [
+    'created' => \App\Events\ModelCreated::class,
+    'updated' => \App\Events\ModelUpdated::class,
+    'deleted' => \App\Events\ModelDeleted::class,
+];
     
 }
 

@@ -50,4 +50,10 @@ class User extends Authenticatable
     public function ventas(){
         return $this->hasMany(Venta::class);
     }
+
+    protected $dispatchesEvents = [
+        'created' => \App\Events\ModelCreated::class,
+        'updated' => \App\Events\ModelUpdated::class,
+        'deleted' => \App\Events\ModelDeleted::class,
+    ];
 }

@@ -86,16 +86,7 @@ class clienteController extends Controller implements HasMiddleware
      */
     public function update(UpdateClienteRequest $request, Cliente $cliente)
     {
-        try {
-            DB::beginTransaction();
-
-            Persona::where('id',$cliente->persona->id)
-            ->update($request->validated());
-
-            DB::commit();
-        } catch (Exception $e) {
-            DB::rollBack();
-        }
+        $cliente->persona->update($request->validated());
         return redirect()->route('clientes.index')->with('success', 'Cliente Modificado');
     }
 
@@ -121,4 +112,6 @@ class clienteController extends Controller implements HasMiddleware
         }
         return redirect()->route('clientes.index')->with('success', $message);
     }
+
+    
 }

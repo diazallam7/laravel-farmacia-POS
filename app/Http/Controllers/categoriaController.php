@@ -83,8 +83,7 @@ class categoriaController extends Controller implements HasMiddleware
      */
     public function update(UpdateCategoriaRequest $request, Categoria $categoria)
     {
-        Caracteristica::where('id', $categoria->caracteristica->id)
-            ->update($request->validated());
+        $categoria->caracteristica->update($request->validated());
         return redirect()->route('categorias.index')->with('success', 'Categoria Editada');
     }
 

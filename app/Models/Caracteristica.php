@@ -22,5 +22,11 @@ class Caracteristica extends Model
     }
 
     protected $fillable = ['nombre','descripcion'];
+
+    protected $dispatchesEvents = [
+        'created' => \App\Events\ModelCreated::class,
+        'updated' => \App\Events\ModelUpdated::class,
+        'deleted' => \App\Events\ModelDeleted::class,
+    ];
 }
 

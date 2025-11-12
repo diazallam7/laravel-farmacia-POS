@@ -9,14 +9,26 @@ class Marca extends Model
 {
     use HasFactory;
 
-    public function productos(){
+    protected $fillable = ['caracteristica_id'];
+
+    protected $casts = [
+        'caracteristica_id' => 'integer',
+    ];
+
+    // Mapeo de eventos a sus respectivos listeners
+    protected $dispatchesEvents = [
+        'created' => \App\Events\ModelCreated::class,
+        'updated' => \App\Events\ModelUpdated::class,
+        'deleted' => \App\Events\ModelDeleted::class,
+    ];
+
+    public function productos()
+    {
         return $this->hasMany(Producto::class);
     }
 
-    public function caracteristica(){
+    public function caracteristica()
+    {
         return $this->belongsTo(Caracteristica::class);
     }
-
-    protected $fillable = ['caracteristica_id'];
-    
 }

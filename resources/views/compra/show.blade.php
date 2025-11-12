@@ -4,27 +4,75 @@
 
 @push('css')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        /* Estilos personalizados para tema farmacia */
+        .pharmacy-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 2px solid #e5e7eb;
+        }
+        
+        .pharmacy-header {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .input-group-text {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            color: white;
+            border: none;
+            font-weight: 500;
+        }
+        
+        .form-control:disabled {
+            background-color: #f9fafb;
+            border-color: #14b8a6;
+        }
+        
+        .table thead {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            color: white;
+        }
+        
+        .breadcrumb-item a {
+            color: #0d9488;
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: #0f766e;
+        }
+        
+        h1 {
+            color: #0d9488;
+            font-weight: 600;
+        }
+    </style>
 @endpush
 
 @section('content')
     <div class="container-fluid px-4">
         <h1 class="mt-4 text-center">Ver Compras</h1>
         <ol class="breadcrumb mb-4">
-            <li class="breadcrumb-item active"><a href="{{ route('panel') }}">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('panel') }}">Inicio</a></li>
             <li class="breadcrumb-item"><a href="{{ route('compras.index') }}">Compras</a></li>
             <li class="breadcrumb-item active">Ver Compras</li>
         </ol>
     </div>
 
-    <div class="container w-100 border border-3 border-secondary rounded p-4 mt-3">
+    <div class="container w-100 border border-3 rounded p-4 mt-3 pharmacy-card">
 
-        <div class="card p-2 mb-4">
+        <div class="card p-2 mb-4" style="border: none;">
 
             <!--Tipo de Comprobante-->
             <div class="row mb-2">
                 <div class="col-sm-4">
                     <div class="input-group mb-3">
-                        <span class="input-group-text"><i class="fa-solid fa-file"></i></span>
+                        <span class="input-group-text"><i class="fa-solid fa-file-invoice"></i></span>
                         <input disabled type="text" class="form-control" value="Tipo de Comprobante: ">
                     </div>
                 </div>
@@ -51,7 +99,7 @@
             <div class="row mb-2">
                 <div class="col-sm-4">
                     <div class="input-group mb-3">
-                        <span class="input-group-text"><i class="fa-solid fa-user_tie"></i></span>
+                        <span class="input-group-text"><i class="fa-solid fa-truck-medical"></i></span>
                         <input disabled type="text" class="form-control" value="Proveedor: ">
                     </div>
                 </div>
@@ -102,15 +150,17 @@
                 </div>
             </div>
 
+        </div>
+
         <!--Tabla producto-->
-        <div class="card mb-4">
-            <div class="card-header">
-                <i class="fas fa-table me-1"></i>
+        <div class="card mb-4" style="border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <div class="pharmacy-header">
+                <i class="fas fa-pills me-2"></i>
                 Tabla de detalles de la compra
             </div>
             <div class="card-body table-responsive">
                 <table class="table table-striped">
-                    <thead class="bg-primary text-white">
+                    <thead>
                         <tr>
                             <th>Producto</th>
                             <th>Cantidad</th>

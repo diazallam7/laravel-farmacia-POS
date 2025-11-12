@@ -1,146 +1,149 @@
-
+<style>
+    .pharmacy-sidebar {
+        background: linear-gradient(180deg, #0f766e 0%, #0d9488 100%) !important;
+    }
+    .pharmacy-sidebar .sb-sidenav-menu-heading {
+        color: #99f6e4 !important;
+        font-weight: 600;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+    .pharmacy-sidebar .nav-link {
+        color: #d1fae5 !important;
+        transition: all 0.3s ease;
+    }
+    .pharmacy-sidebar .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+        border-left: 3px solid #5eead4;
+    }
+    .pharmacy-sidebar .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.15) !important;
+        color: #ffffff !important;
+        border-left: 3px solid #5eead4;
+    }
+    .pharmacy-sidebar .sb-nav-link-icon {
+        color: #5eead4 !important;
+    }
+    .pharmacy-sidebar .sb-sidenav-collapse-arrow {
+        color: #99f6e4 !important;
+    }
+    .pharmacy-sidebar .sb-sidenav-menu-nested .nav-link {
+        padding-left: 3rem;
+        font-size: 0.9rem;
+    }
+    .pharmacy-sidebar .sb-sidenav-footer {
+        background-color: rgba(0, 0, 0, 0.2) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #ffffff !important;
+    }
+    .pharmacy-sidebar .sb-sidenav-footer .small {
+        color: #99f6e4 !important;
+    }
+</style>
 
 <div id="layoutSidenav_nav">
-    <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+    <nav class="sb-sidenav accordion pharmacy-sidebar" id="sidenavAccordion">
         <div class="sb-sidenav-menu">
             <div class="nav">
                 
                 <div class="sb-sidenav-menu-heading">Inicio</div>
                 <a class="nav-link" href="{{ route('panel') }}">
-                    <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-house-medical"></i></div>
                     Panel
                 </a>
-                            <!---<div class="sb-sidenav-menu-heading">Interface</div>
-                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
-                                <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
-                                Layouts
-                                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                            </a>
-                            <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
-                                <nav class="sb-sidenav-menu-nested nav">
-                                    <a class="nav-link" href="layout-static.html">Static Navigation</a>
-                                    <a class="nav-link" href="layout-sidenav-light.html">Light Sidenav</a>
-                                </nav>
-                            </div>
-                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
-                                <div class="sb-nav-link-icon"><i class="fas fa-book-open"></i></div>
-                                Pages
-                                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                            </a>
-                            <div class="collapse" id="collapsePages" aria-labelledby="headingTwo" data-bs-parent="#sidenavAccordion">
-                                <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionPages">
-                                    <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseAuth" aria-expanded="false" aria-controls="pagesCollapseAuth">
-                                        Authentication
-                                        <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                                    </a>
-                                    <div class="collapse" id="pagesCollapseAuth" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
-                                        <nav class="sb-sidenav-menu-nested nav">
-                                            <a class="nav-link" href="login.html">Login</a>
-                                            <a class="nav-link" href="register.html">Register</a>
-                                            <a class="nav-link" href="password.html">Forgot Password</a>
-                                        </nav>
-                                    </div>
-                                    <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseError" aria-expanded="false" aria-controls="pagesCollapseError">
-                                        Error
-                                        <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                                    </a>
-                                    <div class="collapse" id="pagesCollapseError" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
-                                        <nav class="sb-sidenav-menu-nested nav">
-                                            <a class="nav-link" href="401.html">401 Page</a>
-                                            <a class="nav-link" href="404.html">404 Page</a>
-                                            <a class="nav-link" href="500.html">500 Page</a>
-                                        </nav>
-                                    </div>
-                                </nav>
-                            </div>--->
-                <div class="sb-sidenav-menu-heading">Modulos</div>
+                <div class="sb-sidenav-menu-heading">Módulos</div>
 
                 @can('ver-compra')
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-boxes"></i></div>
                     Compras
                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                 </a>
                 <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                     <nav class="sb-sidenav-menu-nested nav">
-                        
-                        <a class="nav-link" href="{{route('compras.index')}}">Ver</a>
-                      
-                        <a class="nav-link" href="{{route('compras.create')}}">Crear</a>
-                                                
+                        <a class="nav-link" href="{{route('compras.index')}}">
+                            <i class="fas fa-list me-2"></i>Ver
+                        </a>
+                        <a class="nav-link" href="{{route('compras.create')}}">
+                            <i class="fas fa-plus-circle me-2"></i>Crear
+                        </a>
                     </nav>
                 </div>
                 @endcan
 
                 @can('ver-venta')
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseVenta" aria-expanded="false" aria-controls="collapseLayouts">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-cash-register"></i></div>
                     Ventas
                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                 </a>
                 <div class="collapse" id="collapseVenta" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                     <nav class="sb-sidenav-menu-nested nav">
-                        
-                        <a class="nav-link" href="{{route('ventas.index')}}">Ver</a>
-                        <a class="nav-link" href="{{route('ventas.create')}}">Crear</a>
+                        <a class="nav-link" href="{{route('ventas.index')}}">
+                            <i class="fas fa-list me-2"></i>Ver
+                        </a>
+                        <a class="nav-link" href="{{route('ventas.create')}}">
+                            <i class="fas fa-plus-circle me-2"></i>Crear
+                        </a>
                     </nav>
                 </div>
                 @endcan
 
                 @can('ver-categoria')
                 <a class="nav-link" href="{{ route('categorias.index') }}">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-tag"></i></div>
-                    Categorias
+                    <div class="sb-nav-link-icon"><i class="fas fa-tags"></i></div>
+                    Categorías
                 </a>
                 @endcan
                 
                 @can('ver-marca')
                 <a class="nav-link" href="{{ route('marcas.index') }}">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-prescription-bottle-medical"></i></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-prescription-bottle-medical"></i></div>
                     Marcas
                 </a>
                 @endcan
                
                 @can('ver-presentacione')
                 <a class="nav-link" href="{{ route('presentaciones.index') }}">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-capsules"></i></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-capsules"></i></div>
                     Presentaciones
                 </a>
                 @endcan
              
                 @can('ver-producto')
                 <a class="nav-link" href="{{ route('productos.index') }}">
-                    <div class="sb-nav-link-icon"><i class="fa-brands fa-shopify"></i></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-pills"></i></div>
                     Productos
                 </a>
                 @endcan
                 
                 @can('ver-cliente')
                 <a class="nav-link" href="{{ route('clientes.index') }}">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-user-group"></i></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
                     Clientes
                 </a>     
                 @endcan
                
                 @can('ver-proveedore')
                 <a class="nav-link" href="{{ route('proveedores.index') }}">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-truck-fast"></i></i></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-truck-medical"></i></div>
                     Proveedores
                 </a> 
                 @endcan
                       
                 
-                <div class="sb-sidenav-menu-heading">OTROS</div>
+                <div class="sb-sidenav-menu-heading">Administración</div>
                 @can('ver-user')
                 <a class="nav-link" href="{{ route('users.index') }}">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-user-plus"></i></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-user-doctor"></i></div>
                     Usuarios
                 </a>     
                 @endcan
                  
                 @can('ver-role')
                 <a class="nav-link" href="{{ route('roles.index') }}">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-shield-halved"></i></i></div>
+                    <div class="sb-nav-link-icon"><i class="fas fa-user-shield"></i></div>
                     Roles
                 </a> 
                 @endcan
@@ -149,7 +152,7 @@
         </div>
         <div class="sb-sidenav-footer">
             <div class="small">Bienvenido:</div>
-            {{auth()->user()->name}}
+            <strong>{{auth()->user()->name}}</strong>
         </div>
     </nav>
 </div>

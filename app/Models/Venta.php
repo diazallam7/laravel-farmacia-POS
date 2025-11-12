@@ -26,4 +26,10 @@ class Venta extends Model
     }
 
     protected $guarded = ['id'];
+
+    protected $dispatchesEvents = [
+        'created' => \App\Events\ModelCreated::class,
+        'updated' => \App\Events\ModelUpdated::class,
+        'deleted' => \App\Events\ModelDeleted::class,
+    ];
 }

@@ -49,3 +49,20 @@ Route::get('/500', function () {
     return view('pages.500');
 });
 
+Route::get('/ventas-mensuales', [ventaController::class, 'getVentasMensuales']);
+Route::get('/productos-mas-vendidos', [VentaController::class, 'getProductosMasVendidos']);
+
+Route::get('/audit-logs', function (Request $request) {
+    return AuditLog::with('user')->latest()->paginate(20);
+});
+
+Route::get('/pago/{monto}', [PagoController::class, 'crearPago']);
+
+Route::get('/exito', function () {
+    return "Pago completado con éxito!";
+});
+
+Route::get('/cancelado', function () {
+    return "Pago cancelado!";
+});
+

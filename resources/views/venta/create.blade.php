@@ -1,20 +1,84 @@
 @extends('template')
 
-@section('title', 'Crear Venta')\
+@section('title', 'Crear Venta')
 
 @push('css')
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        /* Estilos personalizados para farmacia */
+        .pharmacy-header-primary {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            color: white;
+            padding: 0.75rem;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(13, 148, 136, 0.2);
+        }
+        
+        .pharmacy-header-success {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 0.75rem;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2);
+        }
+        
+        .pharmacy-border-primary {
+            border: 3px solid #0d9488;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(13, 148, 136, 0.1);
+        }
+        
+        .pharmacy-border-success {
+            border: 3px solid #059669;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(5, 150, 105, 0.1);
+        }
+        
+        .btn-pharmacy-primary {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-pharmacy-primary:hover {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(13, 148, 136, 0.3);
+        }
+        
+        .btn-pharmacy-success {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            border: none;
+            color: white;
+        }
+        
+        .btn-pharmacy-success:hover {
+            background: linear-gradient(135deg, #047857 0%, #059669 100%);
+        }
+        
+        .pharmacy-table-header {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%) !important;
+            color: white !important;
+        }
+    </style>
 @endpush
 
 @section('content')
     <div class="container-fluid px-4">
-        <h1 class="mt-4 text-center">Realizar Venta</h1>
+        <h1 class="mt-4 text-center" style="color: #0d9488;">
+            <i class="fas fa-cash-register me-2"></i>Realizar Venta
+        </h1>
         <ol class="breadcrumb mb-4">
-            <li class="breadcrumb-item active"><a href="{{ route('panel') }}">Inicio</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('ventas.index') }}">Ventas</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('panel') }}" style="color: #0d9488;">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('ventas.index') }}" style="color: #0d9488;">Ventas</a></li>
             <li class="breadcrumb-item active">Realizar Venta</li>
         </ol>
     </div>
@@ -26,13 +90,16 @@
 
                 <!--Venta Producto -->
                 <div class="col-md-8">
-                    <div class="text-white bg-primary p-1 text-center">
-                        Detalles de la Venta
+                    <div class="pharmacy-header-primary">
+                        <i class="fas fa-pills me-2"></i>Detalles de la Venta
                     </div>
                     <!--Producto-->
-                    <div class="p-3 border border-3 border-primary">
+                    <div class="p-3 pharmacy-border-primary">
                         <div class="row">
                             <div class="col-md-12 mb-2">
+                                <label class="form-label" style="color: #0d9488; font-weight: 600;">
+                                    <i class="fas fa-search me-1"></i>Buscar Producto:
+                                </label>
                                 <select name="producto_id" id="producto_id" class="form-control selectpicker"
                                     data-live-search="true" data-size="1" title="Buscar Producto">
                                     @foreach ($productos as $item)
@@ -49,9 +116,11 @@
                             <div class="d-flex justify-content-end mb-4">
                                 <div class="col-md-6 mb-2">
                                     <div class="row">
-                                        <label for="stock" class="form-label col-sm-4">En Stock:</label>
+                                        <label for="stock" class="form-label col-sm-4" style="color: #0d9488; font-weight: 600;">
+                                            <i class="fas fa-boxes me-1"></i>En Stock:
+                                        </label>
                                         <div class="col-sm-8">
-                                            <input disabled id="stock" type="text" class="form-control">
+                                            <input disabled id="stock" type="text" class="form-control" style="border-color: #0d9488;">
                                         </div>
                                     </div>
                                 </div>
@@ -60,41 +129,49 @@
                             <!--Cantidad-->
 
                             <div class="col-md-4 mb-2">
-                                <label for="cantidad" class="form-control">Cantidad:</label>
-                                <input type="number" name="cantidad" id="cantidad" class="form-control">
+                                <label for="cantidad" class="form-label" style="color: #0d9488; font-weight: 600;">
+                                    <i class="fas fa-sort-numeric-up me-1"></i>Cantidad:
+                                </label>
+                                <input type="number" name="cantidad" id="cantidad" class="form-control" style="border-color: #0d9488;">
                             </div>
 
                             <!--Precio de Venta-->
 
                             <div class="col-md-4 mb-2">
-                                <label for="precio_venta" class="form-control">Precio de Venta:</label>
+                                <label for="precio_venta" class="form-label" style="color: #0d9488; font-weight: 600;">
+                                    <i class="fas fa-dollar-sign me-1"></i>Precio de Venta:
+                                </label>
                                 <input disabled type="number" name="precio_venta" id="precio_venta" class="form-control"
-                                    step="0.1">
+                                    step="0.1" style="border-color: #0d9488;">
                             </div>
 
                             <!--Descuento-->
 
                             <div class="col-md-4 mb-2">
-                                <label for="descuento" class="form-control">Descuento:</label>
-                                <input type="number" name="descuento" id="descuento" class="form-control">
+                                <label for="descuento" class="form-label" style="color: #0d9488; font-weight: 600;">
+                                    <i class="fas fa-percentage me-1"></i>Descuento:
+                                </label>
+                                <input type="number" name="descuento" id="descuento" class="form-control" style="border-color: #0d9488;">
                             </div>
 
                             <div class="col-md-12 mb-2 mt-2 text-center">
-                                <button id="btn_agregar" class="btn btn-primary" type="button">Agregar</button>
+                                <button id="btn_agregar" class="btn btn-pharmacy-primary" type="button">
+                                    <i class="fas fa-plus-circle me-2"></i>Agregar
+                                </button>
                             </div>
 
                             <!--Tabla detalle venta-->
                             <div class="col-md-12">
                                 <div class="table-responsive">
                                     <table id="tabla_detalle" class="table table-hover">
-                                        <thead class="bg-primary text-white">
+                                        <thead class="pharmacy-table-header">
                                             <tr>
                                                 <th>#</th>
-                                                <th>Producto</th>
-                                                <th>Cantidad</th>
-                                                <th>Precio Venta</th>
-                                                <th>Descuento</th>
-                                                <th>Subtotal</th>
+                                                <th><i class="fas fa-capsules me-1"></i>Producto</th>
+                                                <th><i class="fas fa-sort-numeric-up me-1"></i>Cantidad</th>
+                                                <th><i class="fas fa-dollar-sign me-1"></i>Precio Venta</th>
+                                                <th><i class="fas fa-percentage me-1"></i>Descuento</th>
+                                                <th><i class="fas fa-calculator me-1"></i>Subtotal</th>
                                                 <th></th>
                                             </tr>
                                         </thead>
@@ -109,22 +186,24 @@
                                                 <th></th>
                                             </tr>
                                         </tbody>
-                                        <tfoot>
+                                        <tfoot style="background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);">
                                             <tr>
                                                 <th></th>
-                                                <th colspan="4">Sumas</th>
-                                                <th colspan="2"><span id="sumas">0</span></th>
+                                                <th colspan="4" style="color: #0d9488;"><i class="fas fa-plus me-2"></i>Sumas</th>
+                                                <th colspan="2" style="color: #0d9488;"><span id="sumas">0</span></th>
                                             </tr>
                                             <tr>
                                                 <th></th>
-                                                <th colspan="4">IVA %</th>
-                                                <th colspan="2"><span id="iva">0</span></th>
+                                                <th colspan="4" style="color: #0d9488;"><i class="fas fa-percent me-2"></i>IVA %</th>
+                                                <th colspan="2" style="color: #0d9488;"><span id="iva">0</span></th>
                                             </tr>
                                             <tr>
                                                 <th></th>
-                                                <th colspan="4">Total</th>
-                                                <th colspan="2"><input type="hidden" name="total" value="0"
-                                                        id="inputTotal"><span id="total">0</span></th>
+                                                <th colspan="4" style="color: #059669; font-weight: 600;"><i class="fas fa-money-bill-wave me-2"></i>Total</th>
+                                                <th colspan="2" style="color: #059669; font-weight: 600;">
+                                                    <input type="hidden" name="total" value="0" id="inputTotal">
+                                                    <span id="total">0</span>
+                                                </th>
                                             </tr>
                                         </tfoot>
                                     </table>
@@ -133,7 +212,7 @@
                             <div class="col-md-12 mb-2">
                                 <button id="cancelar" type="button" class="btn btn-secondary" data-bs-toggle="modal"
                                     data-bs-target="#exampleModal">
-                                    Cancelar Venta
+                                    <i class="fas fa-times-circle me-2"></i>Cancelar Venta
                                 </button>
                             </div>
                         </div>
@@ -141,14 +220,16 @@
                 </div>
                 <!--Venta-->
                 <div class="col-md-4">
-                    <div class="text-white bg-success p-1 text-center">
-                        Datos Generales
+                    <div class="pharmacy-header-success">
+                        <i class="fas fa-info-circle me-2"></i>Datos Generales
                     </div>
-                    <div class="p-3 border border-3 border-success">
+                    <div class="p-3 pharmacy-border-success">
                         <div class="row">
-                            <!--Proveedor-->
+                            <!--Cliente-->
                             <div class="col-md-12 mb-2">
-                                <label for="cliente_id" class="form-label">Cliente:</label>
+                                <label for="cliente_id" class="form-label" style="color: #059669; font-weight: 600;">
+                                    <i class="fas fa-user-tag me-1"></i>Cliente:
+                                </label>
                                 <select name="cliente_id" id="cliente_id" class="form-control selectpicker show-tick"
                                     data-live-search="true" title="Selecciona" data-size="2">
                                     @foreach ($clientes as $item)
@@ -162,7 +243,9 @@
                             </div>
                             <!--Tipo Comprobante-->
                             <div class="col-md-12 mb-2">
-                                <label for="comprobante_id" class="form-label">Comprobante:</label>
+                                <label for="comprobante_id" class="form-label" style="color: #059669; font-weight: 600;">
+                                    <i class="fas fa-file-invoice me-1"></i>Comprobante:
+                                </label>
                                 <select name="comprobante_id" id="comprobante_id"
                                     class="form-control selectpicker show-tick" title="Selecciona">
                                     @foreach ($comprobantes as $item)
@@ -173,30 +256,36 @@
                                     <small class="text-danger">{{ '*' . $message }}</small>
                                 @enderror
                             </div>
-                            <!--Tipo Comprobante-->
+                            <!--Numero Comprobante-->
                             <div class="col-md-12 mb-2">
-                                <label for="numero_comprobante" class="form-label">Ingrese el Nro de
-                                    Comprobante:</label>
+                                <label for="numero_comprobante" class="form-label" style="color: #059669; font-weight: 600;">
+                                    <i class="fas fa-hashtag me-1"></i>Nro de Comprobante:
+                                </label>
                                 <input required type="text" name="numero_comprobante" id="numero_comprobante"
-                                    class="form-control">
+                                    class="form-control" style="border-color: #059669;">
                                 @error('tipo_comprobante')
                                     <small class="text-danger">{{ '*' . $message }}</small>
                                 @enderror
                             </div>
                             <!--Impuesto-->
                             <div class="col-md-6 mb-2">
-                                <label for="impuesto" class="form-label">Impuesto:</label>
+                                <label for="impuesto" class="form-label" style="color: #059669; font-weight: 600;">
+                                    <i class="fas fa-percent me-1"></i>Impuesto:
+                                </label>
                                 <input readonly type="text" name="impuesto" id="impuesto"
-                                    class="form-control border-success">
+                                    class="form-control" style="border-color: #059669; background-color: #f0fdfa;">
                                 @error('impuesto')
                                     <small class="text-danger">{{ '*' . $message }}</small>
                                 @enderror
                             </div>
                             <!--Fecha-->
                             <div class="col-md-6 mb-2">
-                                <label for="fecha" class="form-label">Fecha:</label>
+                                <label for="fecha" class="form-label" style="color: #059669; font-weight: 600;">
+                                    <i class="fas fa-calendar-alt me-1"></i>Fecha:
+                                </label>
                                 <input readonly type="date" name="fecha" id="fecha"
-                                    class="form-control border-success" value="<?php echo date('Y-m-d'); ?>">
+                                    class="form-control" style="border-color: #059669; background-color: #f0fdfa;" 
+                                    value="<?php echo date('Y-m-d'); ?>">
 
                                 <?php
                                 use Carbon\Carbon;
@@ -208,8 +297,10 @@
                             </div>
                             <input type="hidden" name="user_id" value="{{auth()->user()->id}}">
                             <!--Guardar-->
-                            <div class="col-md-12 mb-2 text-center">
-                                <button id="guardar" type="submit" class="btn btn-success">Guardar</button>
+                            <div class="col-md-12 mb-2 text-center mt-3">
+                                <button id="guardar" type="submit" class="btn btn-pharmacy-success">
+                                    <i class="fas fa-save me-2"></i>Guardar Venta
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -222,17 +313,24 @@
             aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal de Confirmacion</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div class="modal-header" style="background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%); color: white;">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">
+                            <i class="fas fa-exclamation-triangle me-2"></i>Modal de Confirmación
+                        </h1>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        Seguros que quieres cancelar la venta?
+                        <i class="fas fa-question-circle me-2" style="color: #0d9488;"></i>
+                        ¿Seguro que quieres cancelar la venta?
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                        <button id="btnCancelarVenta" type="button" class="btn btn-primary"
-                            data-bs-dismiss="modal">Confirmar</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-1"></i>Cerrar
+                        </button>
+                        <button id="btnCancelarVenta" type="button" class="btn btn-pharmacy-primary"
+                            data-bs-dismiss="modal">
+                            <i class="fas fa-check me-1"></i>Confirmar
+                        </button>
                     </div>
                 </div>
             </div>
@@ -304,16 +402,16 @@
 
                         fila = '<tr id="fila' + cont + '">' +
                             '<th>' + (cont + 1) + '</th>' +
-                            '<td><input type="hidden" name="arrayidProducto[]" value="' + idProducto + '">' + nameProducto +
+                            '<td><input type="hidden" name="arrayidProducto[]" value="' + idProducto + '"><i class="fas fa-prescription-bottle me-2" style="color: #0d9488;"></i>' + nameProducto +
                             '</td>' +
                             '<td><input type="hidden" name="arrayCantidad[]" value="' + cantidad + '">' + cantidad +
                             '</td>' +
-                            '<td><input type="hidden" name="arrayprecioVenta[]" value="' + precioVenta + '">' +
+                            '<td><input type="hidden" name="arrayprecioVenta[]" value="' + precioVenta + '">$' +
                             precioVenta + '</td>' +
-                            '<td><input type="hidden" name="arrayDescuento[]" value="' + descuento + '">' +
+                            '<td><input type="hidden" name="arrayDescuento[]" value="' + descuento + '">$' +
                             descuento + '</td>' +
-                            '<td>' + subtotal + '</td>' +
-                            '<td><button class="btn btn-secondary" type="button" onClick="eliminarProducto(' + cont +
+                            '<td style="color: #059669; font-weight: 600;">$' + subtotal[cont] + '</td>' +
+                            '<td><button class="btn btn-secondary btn-sm" type="button" onClick="eliminarProducto(' + cont +
                             ')"><i class="fa-solid fa-trash"></i></button></td>' +
                             '</tr>';
 
@@ -334,11 +432,11 @@
                     }
 
                     } else {
-                        showModal('Cantidad Inconrrecta.');
+                        showModal('Cantidad Incorrecta.');
                     }
 
                 } else {
-                    showModal('Valores Inconrrectos');
+                    showModal('Valores Incorrectos');
                 }
 
             } else {

@@ -22,4 +22,10 @@ class Compra extends Model
     public function productos(){
         return $this->belongsToMany(Producto::class)->withTimestamps()->withPivot('cantidad','precio_compra','precio_venta');
     }
+
+    protected $dispatchesEvents = [
+        'created' => \App\Events\ModelCreated::class,
+        'updated' => \App\Events\ModelUpdated::class,
+        'deleted' => \App\Events\ModelDeleted::class,
+    ];
 }

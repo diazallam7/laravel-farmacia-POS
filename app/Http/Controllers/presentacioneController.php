@@ -81,11 +81,13 @@ class presentacioneController extends Controller implements HasMiddleware
      * Update the specified resource in storage.
      */
     public function update(UpdatePresentacioneRequest $request, Presentacione $presentacione)
-    {
-        Caracteristica::where('id', $presentacione->caracteristica->id)
-            ->update($request->validated());
-        return redirect()->route('presentaciones.index')->with('success', 'Presentacion Editada');
-    }
+{
+    // Actualiza usando Eloquent para que se dispare el evento "updated"
+    $presentacione->caracteristica->update($request->validated());
+
+    return redirect()->route('presentaciones.index')->with('success', 'Presentación Editada');
+}
+
 
     /**
      * Remove the specified resource from storage.

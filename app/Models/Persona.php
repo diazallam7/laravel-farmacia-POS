@@ -22,5 +22,11 @@ class Persona extends Model
     }
 
    protected $fillable = ['razon_social','direccion','tipo_persona','documento_id','numero_documento'];
+
+   protected $dispatchesEvents = [
+    'created' => \App\Events\ModelCreated::class,
+    'updated' => \App\Events\ModelUpdated::class,
+    'deleted' => \App\Events\ModelDeleted::class,
+];
 }
 

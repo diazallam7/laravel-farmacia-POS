@@ -18,5 +18,11 @@ class Categoria extends Model
     }
 
     protected $fillable = ['caracteristica_id'];
+
+    protected $dispatchesEvents = [
+        'created' => \App\Events\ModelCreated::class,
+        'updated' => \App\Events\ModelUpdated::class,
+        'deleted' => \App\Events\ModelDeleted::class,
+    ];
 }
 

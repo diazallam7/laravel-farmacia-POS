@@ -11,33 +11,30 @@ use Illuminate\Http\Request;
 use App\Models\Caracteristica;
 use App\Models\Marca;
 use Illuminate\Support\Facades\DB;
+use Exception;
 
-class marcaController extends Controller implements HasMiddleware
+class MarcaController extends Controller implements HasMiddleware
 {
-
-
     public static function middleware(): array {
-
         return [
-            
-          new Middleware(\Spatie\Permission\Middleware\PermissionMiddleware::using('ver-marca|crear-marca|editar-marca|eliminar-marca'),only:['index']),
-         new Middleware(\Spatie\Permission\Middleware\PermissionMiddleware::using('crear-marca'), only:['create','store']),
-         new Middleware(\Spatie\Permission\Middleware\PermissionMiddleware::using('editar-marca'),only:['edit','update']),
-         new Middleware(\Spatie\Permission\Middleware\PermissionMiddleware::using('eliminar-marca'), only:['destroy']),
+            new Middleware(\Spatie\Permission\Middleware\PermissionMiddleware::using('ver-marca|crear-marca|editar-marca|eliminar-marca'), only: ['index']),
+            new Middleware(\Spatie\Permission\Middleware\PermissionMiddleware::using('crear-marca'), only: ['create', 'store']),
+            new Middleware(\Spatie\Permission\Middleware\PermissionMiddleware::using('editar-marca'), only: ['edit', 'update']),
+            new Middleware(\Spatie\Permission\Middleware\PermissionMiddleware::using('eliminar-marca'), only: ['destroy']),
         ];
-     }
+    }
 
     /**
-     * Display a listing of the resource.
+     * Muestra la lista de marcas.
      */
     public function index()
     {
         $marcas = Marca::with('caracteristica')->latest()->get();
-        return view('marca.index', ['marcas' => $marcas]);
+        return view('marca.index', compact('marcas'));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Muestra el formulario de creación.
      */
     public function create()
     {
@@ -45,69 +42,62 @@ class marcaController extends Controller implements HasMiddleware
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Guarda una nueva marca en la base de datos.
      */
     public function store(StoreMarcaRequest $request)
     {
         try {
             DB::beginTransaction();
+            
             $caracteristica = Caracteristica::create($request->validated());
-            $caracteristica->marca()->create([
-                'caracteristica_id' => $caracteristica->id
-            ]);
+            $marca = Marca::create(['caracteristica_id' => $caracteristica->id]);
+
             DB::commit();
+            return redirect()->route('marcas.index')->with('success', 'Marca Registrada');
         } catch (Exception $e) {
             DB::rollBack();
+            return redirect()->back()->with('error', 'Error al registrar la marca.');
         }
-
-        return redirect()->route('marcas.index')->with('success', 'Marca Registrada');
-    }
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Muestra el formulario de edición.
      */
     public function edit(Marca $marca)
     {
-        return view('marca.edit', ['marca' => $marca]);
+        return view('marca.edit', compact('marca'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Actualiza una marca existente.
      */
     public function update(UpdateMarcaRequest $request, Marca $marca)
     {
-        Caracteristica::where('id', $marca->caracteristica->id)
-            ->update($request->validated());
-        return redirect()->route('marcas.index')->with('success', 'Marca Editada');
+        
+        $marca->caracteristica->update($request->validated());
+            return redirect()->route('marcas.index')->with('success', 'Marca Editada');
+        
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Elimina o restaura una marca.
      */
     public function destroy(string $id)
     {
-        $message='';
-        $marca = Marca::find($id);
-        if ($marca->caracteristica->estado == 1) {
-            Caracteristica::where('id', $marca->caracteristica->id)
-                ->update([
-                    'estado' => 0
-                ]);
-                $message = 'Marca Eliminada';
-        } else {
-            Caracteristica::where('id', $marca->caracteristica->id)
-                ->update([
-                    'estado' => 1
-                ]);
-                $message='Marca Restaurada';
+        try {
+            DB::beginTransaction();
+
+            $marca = Marca::findOrFail($id);
+            $estadoNuevo = $marca->caracteristica->estado ? 0 : 1;
+            $mensaje = $estadoNuevo ? 'Marca Restaurada' : 'Marca Eliminada';
+
+            $marca->caracteristica()->update(['estado' => $estadoNuevo]);
+
+            DB::commit();
+            return redirect()->route('marcas.index')->with('success', $mensaje);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('error', 'Error al eliminar/restaurar la marca.');
         }
-        return redirect()->route('marcas.index')->with('success', $message);
     }
 }

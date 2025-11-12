@@ -89,16 +89,7 @@ class proveedoreController extends Controller implements HasMiddleware
      */
     public function update(UpdateProveedoreRequest $request, Proveedore $proveedore)
     {
-        try {
-            DB::beginTransaction();
-
-            Persona::where('id',$proveedore->persona->id)
-            ->update($request->validated());
-
-            DB::commit();
-        } catch (Exception $e) {
-            DB::rollBack();
-        }
+        $proveedore->persona->update($request->validated());
         return redirect()->route('proveedores.index')->with('success', 'Proveedor Modificado');
     }
 

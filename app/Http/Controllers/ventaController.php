@@ -85,19 +85,18 @@ class ventaController extends Controller implements HasMiddleware
             $arrayCantidad = $request->get('arrayCantidad');
             $arrayprecio_venta = $request->get('arrayprecioVenta');
             $arraydescuento = $request->get('arrayDescuento');
-
             $siseArray = count($arrayProducto_id);
             $cont = 0;
 
-            while($cont < $siseArray){
-                $venta->productos()->syncWithoutDetaching([
-                    $arrayProducto_id[$cont] => [
-                          'cantidad' => $arrayCantidad[$cont],
-                          'precio_venta' => $arrayprecio_venta[$cont],
-                          'descuento' => $arraydescuento[$cont]
-                    ]
-                ]);
 
+            while($cont < $siseArray){
+                $venta->productos()->attach([
+                    $arrayProducto_id[$cont] => [
+                        'cantidad' => $arrayCantidad[$cont],
+                        'precio_venta' => $arrayprecio_venta[$cont],
+                        'descuento' => $arraydescuento[$cont]
+                    ]
+                ]);                
                 $producto = Producto::find($arrayProducto_id[$cont]);
                 $stockActual = $producto->stock;
                 $cantidad = intval($arrayCantidad[$cont]);
@@ -113,7 +112,8 @@ class ventaController extends Controller implements HasMiddleware
             DB::commit();
         } catch (Exception $e) {
             DB::rollBack();
-        }
+            return back()->withErrors(['error' => $e->getMessage()]);
+        }        
 
         return redirect()->route('ventas.index')->with('success', 'Venta Realizada');
     }
@@ -154,4 +154,34 @@ class ventaController extends Controller implements HasMiddleware
 
         return redirect()->route('ventas.index')->with('success', 'Venta Eliminada');
     }
+
+    public function getVentasMensuales()
+{
+    $ventas = Venta::selectRaw('DATE_FORMAT(created_at, "%Y-%m") as mes, COUNT(*) as cantidad')
+        ->groupBy('mes')
+        ->orderBy('mes')
+        ->get();
+
+    return response()->json($ventas);
+}
+
+public function getProductosMasVendidos()
+{
+    $productos = Venta::join('producto_venta', 'ventas.id', '=', 'producto_venta.venta_id')
+        ->join('productos', 'producto_venta.producto_id', '=', 'productos.id')
+        ->selectRaw('DATE(ventas.created_at) as fecha, productos.nombre, SUM(producto_venta.cantidad) as cantidad')
+        ->groupBy('fecha', 'productos.nombre')
+        ->orderBy('fecha', 'desc')
+        ->orderBy('cantidad', 'desc')
+        ->get();
+
+    // Agrupar por fecha y obtener los 3 más vendidos de cada día
+    $productosAgrupados = $productos->groupBy('fecha')->map(function ($productos) {
+        return $productos->take(3); // Solo los 3 más vendidos
+    });
+
+    return response()->json($productosAgrupados);
+}
+
+
 }

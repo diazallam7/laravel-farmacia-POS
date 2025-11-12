@@ -12,4 +12,10 @@ class Documento extends Model
     public function persona(){
         return $this->hasMany(Persona::class);
     }
+
+    protected $dispatchesEvents = [
+        'created' => \App\Events\ModelCreated::class,
+        'updated' => \App\Events\ModelUpdated::class,
+        'deleted' => \App\Events\ModelDeleted::class,
+    ];
 }
